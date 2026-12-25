@@ -1,0 +1,274 @@
+Three primes in arithmetic progression with bounded product, a proof in Lean 4
+
+The files in lean/ are identical copies of statements/mo-452479.lean and
+proofs/mo-452479.lean from
+https://github.com/lefttosolve2/open-math-agents
+at revision 0307313516f13f6dd2007497272f72b2b9ac98ea (7 December 2026).
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+Licensed under the Apache License, Version 2.0.
+The statement is credited to @saphitv, the proof to @muhuuh.
+
+The proof contains two toolkits by others, copied with their proofs.
+
+1. The namespace C1.A284049, a circle method for primes, comes from the
+   accepted proof of OEIS A284049 by @avivorly in the same repository,
+   proofs/oeis-a284049.lean at revision 493316ba28312baa16eecbb141fc121011c74a8c.
+2. The namespace OAI.LargePrimeGaps, a proof of the Siegel-Walfisz theorem,
+   comes from https://github.com/openai/math under the Apache License,
+   Version 2.0, through the same file. Its notice there reads as follows. The
+   proof here contains the part of these declarations that it needs.
+
+   The general-purpose primitive-character form of Siegel–Walfisz and the retained
+   dependencies come from OpenAI's math repository under Apache-2.0.
+   Upstream commit 3344da59991ed94f9ba711217b29c1d760badfa6.
+   Upstream theorem OAI.LargePrimeGaps.siegelWalfisz in lean/OAI/NumberTheory/PrimeGaps/Main.lean.
+
+   The c1 adaptation merges the retained declarations into this Lean file, removes their
+   upstream imports, and makes the following six compatibility edits for the venue toolchain.
+
+   lean/OAI/NumberTheory/PrimeGaps/ZeroFreeBounds.lean, line 391
+     OAI.LargePrimeGaps.character_interior_lower. Try reflexivity before the original ring tactic.
+   lean/OAI/NumberTheory/PrimeGaps/PrincipalGrowth.lean, line 87
+     OAI.LargePrimeGaps.zeta_high_line_bounds. Identify Real.instLE with Real.instPreorder.toLE by reflexivity.
+   lean/OAI/NumberTheory/PrimeGaps/PrincipalGrowth.lean, line 172
+     OAI.LargePrimeGaps.zeta_high_line_lower_aux. Identify the same two order instances by reflexivity.
+   lean/OAI/NumberTheory/PrimeGaps/MellinSmoothing.lean, line 281
+     OAI.LargePrimeGaps.mellinInv_term_riesz. Rewrite with if_neg using the original nonzero hypothesis.
+   lean/OAI/NumberTheory/PrimeGaps/MellinSmoothing.lean, lines 360 and 371
+     OAI.LargePrimeGaps.rieszKernel_tsum_eq. Rewrite with if_neg using the original nonzero hypotheses.
+
+   Retained upstream declarations, grouped by repository path.
+
+   lean/OAI/NumberTheory/PrimeGaps/CharacterErrors.lean
+     OAI.LargePrimeGaps.primeCharacterPrefix
+     OAI.LargePrimeGaps.primeCharacterError
+
+   lean/OAI/NumberTheory/PrimeGaps/ConductorBounds.lean
+     OAI.LargePrimeGaps.SiegelWalfisz
+     OAI.LargePrimeGaps.eventually_log_rpow_le_rpow
+
+   lean/OAI/NumberTheory/PrimeGaps/DirichletGrowth.lean
+     OAI.LargePrimeGaps.discrepancyTail
+     OAI.LargePrimeGaps.discrepancyTail_integrable
+     OAI.LargePrimeGaps.discrepancyTail_norm_le
+     OAI.LargePrimeGaps.discrepancyTail_eq_mellin
+     OAI.LargePrimeGaps.discrepancyTail_differentiableAt
+     OAI.LargePrimeGaps.periodic_sum_norm_le
+     OAI.LargePrimeGaps.char_sum_range_zero
+     OAI.LargePrimeGaps.char_sum_Icc_norm_le
+     OAI.LargePrimeGaps.seriesDiscrepancy
+     OAI.LargePrimeGaps.measurable_seriesDiscrepancy
+     OAI.LargePrimeGaps.regularSeries
+     OAI.LargePrimeGaps.regularSeries_differentiableAt
+     OAI.LargePrimeGaps.regularSeries_eq_LSeries_sub
+     OAI.LargePrimeGaps.sum_Icc_zero_eq
+     OAI.LargePrimeGaps.weighted_sum_abel
+     OAI.LargePrimeGaps.cpow_sub_eq_mul_intervalIntegral
+     OAI.LargePrimeGaps.regularSeries_cutoff
+     OAI.LargePrimeGaps.sum_cpow_norm_le
+     OAI.LargePrimeGaps.norm_intervalIntegral_cpow_le
+     OAI.LargePrimeGaps.regularSeries_norm_cutoff
+     OAI.LargePrimeGaps.regularSeries_norm_small_power
+     OAI.LargePrimeGaps.positiveCoefficients
+     OAI.LargePrimeGaps.positiveCoefficients_zero
+     OAI.LargePrimeGaps.positiveCoefficients_norm_le
+     OAI.LargePrimeGaps.sum_positiveCoefficients
+     OAI.LargePrimeGaps.LSeries_positiveCoefficients
+     OAI.LargePrimeGaps.discrepancy_character_bound
+     OAI.LargePrimeGaps.discrepancy_constant_bound
+     OAI.LargePrimeGaps.regularSeries_character_eq
+     OAI.LargePrimeGaps.LFunction_norm_small_power
+     OAI.LargePrimeGaps.regularSeries_deriv_norm_small_power
+
+   lean/OAI/NumberTheory/PrimeGaps/LogParameters.lean
+     OAI.LargePrimeGaps.poleRemovedL
+     OAI.LargePrimeGaps.primeLogDerivativeRegular
+     OAI.LargePrimeGaps.poleRemovedL_differentiable
+     OAI.LargePrimeGaps.poleRemovedL_ne_zero
+     OAI.LargePrimeGaps.primeLogDerivativeRegular_analyticAt
+     OAI.LargePrimeGaps.primeLogDerivativeRegular_eq
+
+   lean/OAI/NumberTheory/PrimeGaps/Main.lean
+     OAI.LargePrimeGaps.primeCharacterError_log_bound
+     OAI.LargePrimeGaps.siegelWalfisz
+
+   lean/OAI/NumberTheory/PrimeGaps/MellinSmoothing.lean
+     OAI.LargePrimeGaps.rieszKernel
+     OAI.LargePrimeGaps.hasMellin_rieszKernel
+     OAI.LargePrimeGaps.rieszKernel_eq_max
+     OAI.LargePrimeGaps.rieszKernel_continuousAt
+     OAI.LargePrimeGaps.rieszDenominator_bound
+     OAI.LargePrimeGaps.rieszDenominator_verticalIntegrable
+     OAI.LargePrimeGaps.rieszKernel_mellinInv
+     OAI.LargePrimeGaps.principal_logRiesz_bound
+     OAI.LargePrimeGaps.primitive_logRiesz_bound
+     OAI.LargePrimeGaps.logRiesz_poleRemoved_analyticAt
+     OAI.LargePrimeGaps.analyticAt_iteratedDeriv_local
+     OAI.LargePrimeGaps.vertical_contDiff
+     OAI.LargePrimeGaps.vertical_iteratedDeriv
+     OAI.LargePrimeGaps.decayMajorant
+     OAI.LargePrimeGaps.decayMajorant_integrable
+     OAI.LargePrimeGaps.integrable_of_decay_bound
+     OAI.LargePrimeGaps.integral_norm_le_of_decay_bound
+     OAI.LargePrimeGaps.fourierInv_decay
+     OAI.LargePrimeGaps.mellinInv_const_mul
+     OAI.LargePrimeGaps.mellinInv_term_riesz
+     OAI.LargePrimeGaps.riesz_inverse_integrand_norm
+     OAI.LargePrimeGaps.riesz_inverse_integrand_summable
+     OAI.LargePrimeGaps.mellinInv_LSeries_riesz
+     OAI.LargePrimeGaps.rieszSum
+     OAI.LargePrimeGaps.rieszKernel_tsum_eq
+     OAI.LargePrimeGaps.rieszSum_mellinInv
+     OAI.LargePrimeGaps.poleRieszKernel
+     OAI.LargePrimeGaps.hasMellin_poleRieszKernel
+     OAI.LargePrimeGaps.poleRieszKernel_continuousAt
+     OAI.LargePrimeGaps.poleRiesz_verticalIntegrable
+     OAI.LargePrimeGaps.poleRiesz_mellinInv
+     OAI.LargePrimeGaps.poleRieszKernel_inv
+     OAI.LargePrimeGaps.mellinInv_integrable
+     OAI.LargePrimeGaps.mellinInv_add_of_verticalIntegrable
+
+   lean/OAI/NumberTheory/PrimeGaps/PrincipalGrowth.lean
+     OAI.LargePrimeGaps.zetaRegular_bounds
+     OAI.LargePrimeGaps.zeta_deriv_eq_regular
+     OAI.LargePrimeGaps.horizontal_growth_lipschitz
+     OAI.LargePrimeGaps.zeta_high_line_bounds
+     OAI.LargePrimeGaps.zeta_high_line_lower_aux
+     OAI.LargePrimeGaps.zeta_high_line_lower
+     OAI.LargePrimeGaps.zeta_high_strip_lower_aux
+     OAI.LargePrimeGaps.zeta_high_strip_lower
+     OAI.LargePrimeGaps.principal_deriv_eq_regular
+     OAI.LargePrimeGaps.principal_deriv_growth
+     OAI.LargePrimeGaps.principal_strip_lower
+
+   lean/OAI/NumberTheory/PrimeGaps/RieszBounds.lean
+     OAI.LargePrimeGaps.logRiesz
+     OAI.LargePrimeGaps.near_line_denominator
+     OAI.LargePrimeGaps.logRiesz_local
+     OAI.LargePrimeGaps.logRiesz_iteratedDeriv_bound
+     OAI.LargePrimeGaps.logRiesz_power_bound
+     OAI.LargePrimeGaps.near_strip_geometry
+     OAI.LargePrimeGaps.nonprincipal_logRiesz_bound
+
+   lean/OAI/NumberTheory/PrimeGaps/RieszDecay.lean
+     OAI.LargePrimeGaps.logRieszVertical
+     OAI.LargePrimeGaps.logRieszVertical_contDiff
+     OAI.LargePrimeGaps.logRieszVertical_iteratedDeriv
+     OAI.LargePrimeGaps.logRieszVertical_bound
+     OAI.LargePrimeGaps.logRieszVertical_integrable
+     OAI.LargePrimeGaps.logRiesz_mellinInv_bound
+     OAI.LargePrimeGaps.primeCoefficients
+     OAI.LargePrimeGaps.characterMain
+     OAI.LargePrimeGaps.characterMain_norm_le
+     OAI.LargePrimeGaps.primeCoefficients_summable
+     OAI.LargePrimeGaps.primeCoefficients_norm_le
+     OAI.LargePrimeGaps.primeRiesz_identity
+     OAI.LargePrimeGaps.logRiesz_verticalIntegrable
+     OAI.LargePrimeGaps.primeRiesz_mellinInv
+     OAI.LargePrimeGaps.primeRiesz_error_bound
+     OAI.LargePrimeGaps.weightedPrefix
+     OAI.LargePrimeGaps.weightedPrefix_difference
+     OAI.LargePrimeGaps.weightedPrefix_tail_bound
+     OAI.LargePrimeGaps.prefix_unsmoothing
+     OAI.LargePrimeGaps.weightedPrefix_eq_mul_rieszSum
+     OAI.LargePrimeGaps.rpow_one_add_inv_log
+     OAI.LargePrimeGaps.primeWeighted_error_bound
+
+   lean/OAI/NumberTheory/PrimeGaps/SiegelBounds.lean
+     OAI.LargePrimeGaps.quadratic_character_im
+     OAI.LargePrimeGaps.regularSeries_im_zero
+     OAI.LargePrimeGaps.quadratic_LFunction_im
+     OAI.LargePrimeGaps.LSeries_character_summable
+     OAI.LargePrimeGaps.LSeries_character_eq
+     OAI.LargePrimeGaps.LSeries_zeta_complex_eq
+     OAI.LargePrimeGaps.LSeries_zetaMul_eq
+     OAI.LargePrimeGaps.quadratic_LFunction_re_pos_of_one_lt
+     OAI.LargePrimeGaps.quadratic_LFunction_re_pos_one
+     OAI.LargePrimeGaps.quadratic_LFunction_re_pos_of_no_root
+     OAI.LargePrimeGaps.productCharacter
+     OAI.LargePrimeGaps.changeLevel_natCast
+     OAI.LargePrimeGaps.productCharacter_apply
+     OAI.LargePrimeGaps.productCharacter_quadratic
+     OAI.LargePrimeGaps.productCharacter_ne_one_of_levels_ne
+     OAI.LargePrimeGaps.productCharacter_toArithmeticFunction
+     OAI.LargePrimeGaps.zeta_product_residue_lower
+     OAI.LargePrimeGaps.zeta_re_neg_near_one
+     OAI.LargePrimeGaps.LSeries_zeta_complex_summable
+     OAI.LargePrimeGaps.biquadraticCoefficients_summable
+     OAI.LargePrimeGaps.LSeries_biquadratic_eq
+     OAI.LargePrimeGaps.quadratic_residue_lower_of_no_root
+     OAI.LargePrimeGaps.biquadratic_norm_bound
+     OAI.LargePrimeGaps.biquadratic_residue_lower_of_root
+     OAI.LargePrimeGaps.quadratic_siegel_eventual
+     OAI.LargePrimeGaps.finite_positive_lower
+     OAI.LargePrimeGaps.LFunction_one_finite_lower
+     OAI.LargePrimeGaps.quadratic_siegel
+
+   lean/OAI/NumberTheory/PrimeGaps/TaylorBounds.lean
+     OAI.LargePrimeGaps.power_series_tail_bound
+     OAI.LargePrimeGaps.residue_lower_bound_of_taylor
+     OAI.LargePrimeGaps.signedTaylorCoeff
+     OAI.LargePrimeGaps.signedTaylorCoeff_hasSum
+     OAI.LargePrimeGaps.signedTaylorCoeff_norm_bound
+     OAI.LargePrimeGaps.signedTaylorCoeff_pole
+     OAI.LargePrimeGaps.signedTaylorCoeff_sub
+     OAI.LargePrimeGaps.signedTaylorCoeff_LSeries_nonneg
+     OAI.LargePrimeGaps.LSeries_two_re_ge_one
+     OAI.LargePrimeGaps.signedTaylorCoeff_regular_nonneg
+     OAI.LargePrimeGaps.residue_polynomial_lower
+     OAI.LargePrimeGaps.zetaRegular
+     OAI.LargePrimeGaps.zetaRegular_differentiableAt
+     OAI.LargePrimeGaps.zetaRegular_eq_of_one_lt_re
+     OAI.LargePrimeGaps.poleRemovedZeta_eq
+     OAI.LargePrimeGaps.zetaRegular_eq
+     OAI.LargePrimeGaps.regularSeries_norm_simple
+     OAI.LargePrimeGaps.closedBall_two_re_norm
+     OAI.LargePrimeGaps.zetaRegular_norm_le_seventeen
+     OAI.LargePrimeGaps.LFunction_norm_polynomial
+     OAI.LargePrimeGaps.regularizedZetaProduct
+     OAI.LargePrimeGaps.regularizedZetaProduct_differentiableOn
+     OAI.LargePrimeGaps.regularizedZetaProduct_eq
+     OAI.LargePrimeGaps.regularizedZetaProduct_bound
+     OAI.LargePrimeGaps.PrimePowerEq
+     OAI.LargePrimeGaps.PrimePowerEq.refl
+     OAI.LargePrimeGaps.PrimePowerEq.mul
+     OAI.LargePrimeGaps.primePower_zeta
+     OAI.LargePrimeGaps.primePower_one
+     OAI.LargePrimeGaps.primePower_character
+     OAI.LargePrimeGaps.arithmetic_convolution_nonneg
+     OAI.LargePrimeGaps.biquadraticCoefficients
+     OAI.LargePrimeGaps.biquadraticCoefficients_multiplicative
+     OAI.LargePrimeGaps.biquadraticCoefficients_comm
+     OAI.LargePrimeGaps.biquadratic_prime_zero
+     OAI.LargePrimeGaps.biquadratic_prime_one
+     OAI.LargePrimeGaps.biquadratic_prime_neg_one
+     OAI.LargePrimeGaps.biquadraticCoefficients_nonneg
+
+   lean/OAI/NumberTheory/PrimeGaps/ZeroFreeBounds.lean
+     OAI.LargePrimeGaps.periodic_sum_norm_le_mul
+     OAI.LargePrimeGaps.characterMean
+     OAI.LargePrimeGaps.characterMean_norm_le
+     OAI.LargePrimeGaps.characterMean_eq_zero
+     OAI.LargePrimeGaps.discrepancy_characterMean_bound
+     OAI.LargePrimeGaps.LFunction_regularSeries_characterMean
+     OAI.LargePrimeGaps.LFunction_deriv_norm_small_power
+     OAI.LargePrimeGaps.characterRegular
+     OAI.LargePrimeGaps.character_line_bounds
+     OAI.LargePrimeGaps.line_growth_lipschitz
+     OAI.LargePrimeGaps.three_four_one_lower
+     OAI.LargePrimeGaps.line_sample_norm
+     OAI.LargePrimeGaps.LFunction_norm_le_regular_add_pole
+     OAI.LargePrimeGaps.characterRegular_eq_nonprincipal
+     OAI.LargePrimeGaps.nonprincipal_line_lower_aux
+     OAI.LargePrimeGaps.nonprincipal_line_lower
+     OAI.LargePrimeGaps.character_interior_lower
+     OAI.LargePrimeGaps.nonprincipal_strip_lower_aux
+     OAI.LargePrimeGaps.nonprincipal_strip_lower
+
+The documentation, the figures and the scripts are not part of the Left to
+Solve repository. Copyright 2026 muhuuh, licensed under the Apache License,
+Version 2.0.
+
+Mathlib and Lean are separate dependencies. The papers cited in the
+documentation remain credited to their authors.

@@ -1,0 +1,10 @@
+Both files are identical to the originals of 7 December 2026.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Compiled OMAStatements/S_mo_452479.lean after 42 s, 1 warnings
+Compiled PrimeProgressions.lean after 332 s, 29 warnings
+OMA.solution has the type of the original statement.
+Axioms: Classical.choice, Quot.sound, propext
+replaying PrimeProgressions
+Replayed PrimeProgressions in the kernel.
+Elapsed seconds: 465

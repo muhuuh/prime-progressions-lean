@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "The proof was first published on Left to Solve on 7 December 2026. This repository contains an identical copy. See HISTORY.md."
+title: "Three primes in arithmetic progression with bounded product: a proof of the exact asymptotic formula"
+type: software
+authors:
+  - family-names: "Hornung"
+    given-names: "Valentin"
+    website: "https://github.com/muhuuh"
+date-released: "2026-12-25"
+version: "1.0.0"
+doi: "10.5281/zenodo.25603674"
+repository-code: "https://github.com/muhuuh/prime-progressions-lean"
+license: Apache-2.0
+abstract: >-
+  A proof in Lean 4 of the exact asymptotic formula for three primes in
+  arithmetic progression with bounded product. Count all progressions of three
+  prime powers with product at most X, each with the product of its three von
+  Mangoldt weights. The total divided by X^(2/3) tends to
+  4 C_2 Gamma(1/3)^2 / (2^(7/3) Gamma(2/3)) = 2.7770012622..., where C_2 is the
+  twin prime constant. This answers MathOverflow question 452479 by Stanley Yao
+  Xiao. The proof has been public since 7 December 2026.
+keywords:
+  - primes in arithmetic progression
+  - circle method
+  - twin prime constant
+  - von Mangoldt function
+  - asymptotic formula
+  - Siegel–Walfisz theorem
+  - Lean 4
+  - formal verification
