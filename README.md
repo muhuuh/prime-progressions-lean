@@ -1,4 +1,4 @@
-# Three primes with equal gaps · How fast does their weighted number grow?
+# Three primes in arithmetic progression · How fast does their weighted number grow?
 
 [![Lean check](https://github.com/muhuuh/prime-progressions-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/muhuuh/prime-progressions-lean/actions/workflows/lean.yml)
 
