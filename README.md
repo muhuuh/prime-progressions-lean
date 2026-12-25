@@ -145,3 +145,5 @@ If you find an error or an earlier proof, please open an issue.
 [Dates, evidence and limits of the claims](HISTORY.md)
 
 To cite this work, use [DOI 10.5281/zenodo.25603674](https://doi.org/10.5281/zenodo.25603674) or the [citation file](CITATION.cff). The files are available under the [Apache License 2.0](LICENSE). [Origin of each part](NOTICE)
+
+**More proofs:** [Nikolov–Rafailov conjecture](https://github.com/muhuuh/nikolov-rafailov-lean) · [Fejes Tóth's conjecture](https://github.com/muhuuh/fejes-toth-angle-sums) · [Lih–Wang permanent conjecture](https://github.com/muhuuh/lih-wang-permanent) · [Van de Lune–te Riele conjecture](https://github.com/muhuuh/power-sum-ratios-lean) · [Erdős Problem 967](https://github.com/muhuuh/erdos-967-lean) · [Erdős Problem 122](https://github.com/muhuuh/erdos-122-lean) · [All results](https://github.com/muhuuh/open_math_solved)
